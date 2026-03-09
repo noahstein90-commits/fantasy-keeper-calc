@@ -1,0 +1,11 @@
+# Render blueprint: deploy from dashboard or via GitHub connection.
+# See https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: fantasy-keeper-calc
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
